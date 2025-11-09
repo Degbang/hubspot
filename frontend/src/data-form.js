@@ -9,6 +9,8 @@ import axios from 'axios';
 const endpointMapping = {
     'Notion': 'notion',
     'Airtable': 'airtable',
+    'HubSpot': 'hubspot',
+
 };
 
 export const DataForm = ({ integrationType, credentials }) => {
@@ -21,7 +23,8 @@ export const DataForm = ({ integrationType, credentials }) => {
             formData.append('credentials', JSON.stringify(credentials));
             const response = await axios.post(`http://localhost:8000/integrations/${endpoint}/load`, formData);
             const data = response.data;
-            setLoadedData(data);
+            const formattedData = JSON.stringify(data, null, 2);
+            setLoadedData(formattedData);
         } catch (e) {
             alert(e?.response?.data?.detail);
         }
